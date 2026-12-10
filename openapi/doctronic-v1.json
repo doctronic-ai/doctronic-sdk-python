@@ -4113,6 +4113,194 @@
         "security": []
       }
     },
+    "appointment.cancelled": {
+      "post": {
+        "summary": "appointment.cancelled",
+        "description": "The appointment was cancelled. It is final: no result will become available.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_cancelled",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentCancelledPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.no_show": {
+      "post": {
+        "summary": "appointment.no_show",
+        "description": "The appointment was marked a no-show. It is final: no result will become available.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_no_show",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentNoShowPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.patient_checked_in": {
+      "post": {
+        "summary": "appointment.patient_checked_in",
+        "description": "The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_patient_checked_in",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentPatientCheckedInPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
+    "appointment.patient_left": {
+      "post": {
+        "summary": "appointment.patient_left",
+        "description": "The member left the waiting room or the call before the appointment finished.\n\nSent as a signed `POST` to your webhook URL when your organization is subscribed to this event. Every attempt carries the same `eventId`, and events can arrive out of order.",
+        "operationId": "webhook_appointment_patient_left",
+        "parameters": [
+          {
+            "name": "X-Doctronic-Signature",
+            "in": "header",
+            "required": true,
+            "description": "Lowercase hexadecimal HMAC-SHA256 of the exact request body bytes, keyed with your webhook secret. Verify it against the raw body before parsing it, with a constant-time comparison.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppointmentPatientLeftPayload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "429": {
+            "description": "Retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          },
+          "2XX": {
+            "description": "Acknowledges the delivery."
+          },
+          "4XX": {
+            "description": "A permanent failure: the delivery isn't retried, except after a `429`."
+          },
+          "default": {
+            "description": "Any other status, a network failure or a timeout is retried with exponential backoff while the event's retry window lasts. The window is shorter for `appointment.waiting_room_ready`, and `appointment.waiting_room_ready` and `appointment.practitioner_joined` also stop once the appointment has ended."
+          }
+        },
+        "tags": [
+          "webhooks"
+        ],
+        "security": []
+      }
+    },
     "appointment.practitioner_joined": {
       "post": {
         "summary": "appointment.practitioner_joined",
@@ -7033,6 +7221,219 @@
           "userInput"
         ],
         "title": "UserMessageEvent"
+      },
+      "AppointmentPatientCheckedInData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId"
+        ],
+        "title": "AppointmentPatientCheckedInData",
+        "type": "object"
+      },
+      "AppointmentPatientCheckedInPayload": {
+        "description": "The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.patient_checked_in",
+            "default": "appointment.patient_checked_in",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentPatientCheckedInData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentPatientCheckedInPayload",
+        "type": "object"
+      },
+      "AppointmentPatientLeftData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId"
+        ],
+        "title": "AppointmentPatientLeftData",
+        "type": "object"
+      },
+      "AppointmentPatientLeftPayload": {
+        "description": "The member left the waiting room or the call before the appointment finished.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.patient_left",
+            "default": "appointment.patient_left",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentPatientLeftData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentPatientLeftPayload",
+        "type": "object"
+      },
+      "AppointmentNoShowData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/AppointmentNoShowReason",
+            "description": "`timeout`: the member never reached a practitioner in time. `clinic`: clinic staff marked the no-show."
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId",
+          "reason"
+        ],
+        "title": "AppointmentNoShowData",
+        "type": "object"
+      },
+      "AppointmentNoShowPayload": {
+        "description": "The appointment was marked a no-show. It is final: no result will become available.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.no_show",
+            "default": "appointment.no_show",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentNoShowData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentNoShowPayload",
+        "type": "object"
+      },
+      "AppointmentCancelledData": {
+        "properties": {
+          "appointmentId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "cancelledBy": {
+            "$ref": "#/components/schemas/AppointmentCancelledBy",
+            "description": "`partner`: your cancel request. `clinic`: clinic staff. `system`: Doctronic closed an appointment that was never started."
+          }
+        },
+        "required": [
+          "appointmentId",
+          "userId",
+          "cancelledBy"
+        ],
+        "title": "AppointmentCancelledData",
+        "type": "object"
+      },
+      "AppointmentCancelledPayload": {
+        "description": "The appointment was cancelled. It is final: no result will become available.",
+        "properties": {
+          "eventId": {
+            "description": "Unique ID of the event, the same on every delivery attempt. Deduplicate on it.",
+            "type": "string"
+          },
+          "occurredAt": {
+            "description": "When the event happened (UTC), not when this attempt was sent.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "event": {
+            "const": "appointment.cancelled",
+            "default": "appointment.cancelled",
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/AppointmentCancelledData"
+          }
+        },
+        "required": [
+          "eventId",
+          "occurredAt",
+          "event",
+          "data"
+        ],
+        "title": "AppointmentCancelledPayload",
+        "type": "object"
+      },
+      "AppointmentNoShowReason": {
+        "description": "Why an appointment was marked a no-show; part of the wire contract.",
+        "enum": [
+          "timeout",
+          "clinic"
+        ],
+        "title": "AppointmentNoShowReason",
+        "type": "string"
+      },
+      "AppointmentCancelledBy": {
+        "description": "Who ended an appointment before it happened; part of the wire contract.",
+        "enum": [
+          "partner",
+          "clinic",
+          "system"
+        ],
+        "title": "AppointmentCancelledBy",
+        "type": "string"
       }
     },
     "securitySchemes": {

@@ -18,6 +18,16 @@ from doctronic._generated.events import WEBHOOK_EVENTS
 from doctronic.types import (
     AppointmentCallEndedEvent,
     AppointmentCallEndedPayload,
+    AppointmentCancelledBy,
+    AppointmentCancelledEvent,
+    AppointmentCancelledPayload,
+    AppointmentNoShowEvent,
+    AppointmentNoShowPayload,
+    AppointmentNoShowReason,
+    AppointmentPatientCheckedInEvent,
+    AppointmentPatientCheckedInPayload,
+    AppointmentPatientLeftEvent,
+    AppointmentPatientLeftPayload,
     AppointmentPractitionerJoinedEvent,
     AppointmentPractitionerJoinedPayload,
     AppointmentWaitingRoomReadyEvent,
@@ -67,6 +77,8 @@ def test_waiting_room_ready() -> None:
     [
         ("appointment.practitioner_joined", AppointmentPractitionerJoinedEvent),
         ("appointment.call_ended", AppointmentCallEndedEvent),
+        ("appointment.patient_checked_in", AppointmentPatientCheckedInEvent),
+        ("appointment.patient_left", AppointmentPatientLeftEvent),
     ],
 )
 def test_appointment_events(name: str, event_type: type[object]) -> None:
@@ -187,6 +199,14 @@ DATA: dict[str, dict[str, Any]] = {
     },
     "appointment.practitioner_joined": {"appointmentId": "dc_01", "userId": "mem_01"},
     "appointment.call_ended": {"appointmentId": "dc_01", "userId": "mem_01"},
+    "appointment.patient_checked_in": {"appointmentId": "dc_01", "userId": "mem_01"},
+    "appointment.patient_left": {"appointmentId": "dc_01", "userId": "mem_01"},
+    "appointment.no_show": {"appointmentId": "dc_01", "userId": "mem_01", "reason": "timeout"},
+    "appointment.cancelled": {
+        "appointmentId": "dc_01",
+        "userId": "mem_01",
+        "cancelledBy": "partner",
+    },
     "artifact.ready": {
         "artifactId": "art_01",
         "artifactType": "soap_note",
@@ -201,17 +221,29 @@ def test_the_event_classes_are_the_generated_payloads() -> None:
         "appointment.waiting_room_ready": AppointmentWaitingRoomReadyEvent,
         "appointment.practitioner_joined": AppointmentPractitionerJoinedEvent,
         "appointment.call_ended": AppointmentCallEndedEvent,
+        "appointment.patient_checked_in": AppointmentPatientCheckedInEvent,
+        "appointment.patient_left": AppointmentPatientLeftEvent,
+        "appointment.no_show": AppointmentNoShowEvent,
+        "appointment.cancelled": AppointmentCancelledEvent,
         "artifact.ready": ArtifactReadyEvent,
     } == WEBHOOK_EVENTS
     assert (
         AppointmentWaitingRoomReadyEvent,
         AppointmentPractitionerJoinedEvent,
         AppointmentCallEndedEvent,
+        AppointmentPatientCheckedInEvent,
+        AppointmentPatientLeftEvent,
+        AppointmentNoShowEvent,
+        AppointmentCancelledEvent,
         ArtifactReadyEvent,
     ) == (
         AppointmentWaitingRoomReadyPayload,
         AppointmentPractitionerJoinedPayload,
         AppointmentCallEndedPayload,
+        AppointmentPatientCheckedInPayload,
+        AppointmentPatientLeftPayload,
+        AppointmentNoShowPayload,
+        AppointmentCancelledPayload,
         ArtifactReadyPayload,
     )
     assert set(get_args(KnownWebhookEvent)) == set(WEBHOOK_EVENTS.values())
@@ -267,3 +299,16 @@ def test_waiting_room_url_outside_the_contract_length_fails(url: str) -> None:
 
     with pytest.raises(WebhookVerificationError, match="envelope"):
         verify_webhook(body, sign(body), SECRET)
+
+
+def test_no_show_and_cancelled_carry_their_reason() -> None:
+    no_show = delivery("appointment.no_show", DATA["appointment.no_show"])
+    cancelled = delivery("appointment.cancelled", DATA["appointment.cancelled"])
+
+    no_show_event = verify_webhook(no_show, sign(no_show), SECRET)
+    cancelled_event = verify_webhook(cancelled, sign(cancelled), SECRET)
+
+    assert isinstance(no_show_event, AppointmentNoShowEvent)
+    assert no_show_event.data.reason is AppointmentNoShowReason.timeout
+    assert isinstance(cancelled_event, AppointmentCancelledEvent)
+    assert cancelled_event.data.cancelled_by is AppointmentCancelledBy.partner

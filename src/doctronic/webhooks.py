@@ -22,6 +22,16 @@ from ._generated.events import WEBHOOK_EVENTS, KnownWebhookEvent
 from ._generated.models import (
     AppointmentCallEndedData,
     AppointmentCallEndedPayload,
+    AppointmentCancelledBy,
+    AppointmentCancelledData,
+    AppointmentCancelledPayload,
+    AppointmentNoShowData,
+    AppointmentNoShowPayload,
+    AppointmentNoShowReason,
+    AppointmentPatientCheckedInData,
+    AppointmentPatientCheckedInPayload,
+    AppointmentPatientLeftData,
+    AppointmentPatientLeftPayload,
     AppointmentPractitionerJoinedData,
     AppointmentPractitionerJoinedPayload,
     AppointmentWaitingRoomReadyData,
@@ -35,6 +45,16 @@ __all__ = [
     "WEBHOOK_SIGNATURE_HEADER",
     "AppointmentCallEndedData",
     "AppointmentCallEndedEvent",
+    "AppointmentCancelledBy",
+    "AppointmentCancelledData",
+    "AppointmentCancelledEvent",
+    "AppointmentNoShowData",
+    "AppointmentNoShowEvent",
+    "AppointmentNoShowReason",
+    "AppointmentPatientCheckedInData",
+    "AppointmentPatientCheckedInEvent",
+    "AppointmentPatientLeftData",
+    "AppointmentPatientLeftEvent",
     "AppointmentPractitionerJoinedData",
     "AppointmentPractitionerJoinedEvent",
     "AppointmentWaitingRoomReadyData",
@@ -69,6 +89,10 @@ class _Envelope(_WebhookModel):
 AppointmentWaitingRoomReadyEvent = AppointmentWaitingRoomReadyPayload
 AppointmentPractitionerJoinedEvent = AppointmentPractitionerJoinedPayload
 AppointmentCallEndedEvent = AppointmentCallEndedPayload
+AppointmentPatientCheckedInEvent = AppointmentPatientCheckedInPayload
+AppointmentPatientLeftEvent = AppointmentPatientLeftPayload
+AppointmentNoShowEvent = AppointmentNoShowPayload
+AppointmentCancelledEvent = AppointmentCancelledPayload
 ArtifactReadyEvent = ArtifactReadyPayload
 
 

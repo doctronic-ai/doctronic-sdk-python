@@ -1125,6 +1125,85 @@ class UserMessageEvent(BaseModel):
     ] = None
 
 
+class AppointmentPatientCheckedInData(BaseModel):
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    appointment_id: Annotated[str, Field(alias="appointmentId")]
+    user_id: Annotated[str, Field(alias="userId")]
+
+
+class AppointmentPatientCheckedInPayload(BaseModel):
+    """
+    The member entered the appointment's waiting room (at `occurredAt`). Sent again if they leave and come back.
+    """
+
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    event_id: Annotated[str, Field(alias="eventId")]
+    """
+    Unique ID of the event, the same on every delivery attempt. Deduplicate on it.
+    """
+    occurred_at: Annotated[datetime, Field(alias="occurredAt")]
+    """
+    When the event happened (UTC), not when this attempt was sent.
+    """
+    event: Literal["appointment.patient_checked_in"] = "appointment.patient_checked_in"
+    data: AppointmentPatientCheckedInData
+
+
+class AppointmentPatientLeftData(BaseModel):
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    appointment_id: Annotated[str, Field(alias="appointmentId")]
+    user_id: Annotated[str, Field(alias="userId")]
+
+
+class AppointmentPatientLeftPayload(BaseModel):
+    """
+    The member left the waiting room or the call before the appointment finished.
+    """
+
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    event_id: Annotated[str, Field(alias="eventId")]
+    """
+    Unique ID of the event, the same on every delivery attempt. Deduplicate on it.
+    """
+    occurred_at: Annotated[datetime, Field(alias="occurredAt")]
+    """
+    When the event happened (UTC), not when this attempt was sent.
+    """
+    event: Literal["appointment.patient_left"] = "appointment.patient_left"
+    data: AppointmentPatientLeftData
+
+
+class AppointmentNoShowReason(str, Enum):
+    """
+    Why an appointment was marked a no-show; part of the wire contract.
+    """
+
+    timeout = "timeout"
+    clinic = "clinic"
+
+
+class AppointmentCancelledBy(str, Enum):
+    """
+    Who ended an appointment before it happened; part of the wire contract.
+    """
+
+    partner = "partner"
+    clinic = "clinic"
+    system = "system"
+
+
 class AppointmentResultPharmacy(BaseModel):
     """
     Pharmacy selected for one prescription, as recorded by Canvas at note lock.
@@ -1392,6 +1471,74 @@ class SuccessResponseForUserCreatedResponse(BaseModel):
     """
     Response data
     """
+
+
+class AppointmentNoShowData(BaseModel):
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    appointment_id: Annotated[str, Field(alias="appointmentId")]
+    user_id: Annotated[str, Field(alias="userId")]
+    reason: AppointmentNoShowReason
+    """
+    `timeout`: the member never reached a practitioner in time. `clinic`: clinic staff marked the no-show.
+    """
+
+
+class AppointmentNoShowPayload(BaseModel):
+    """
+    The appointment was marked a no-show. It is final: no result will become available.
+    """
+
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    event_id: Annotated[str, Field(alias="eventId")]
+    """
+    Unique ID of the event, the same on every delivery attempt. Deduplicate on it.
+    """
+    occurred_at: Annotated[datetime, Field(alias="occurredAt")]
+    """
+    When the event happened (UTC), not when this attempt was sent.
+    """
+    event: Literal["appointment.no_show"] = "appointment.no_show"
+    data: AppointmentNoShowData
+
+
+class AppointmentCancelledData(BaseModel):
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    appointment_id: Annotated[str, Field(alias="appointmentId")]
+    user_id: Annotated[str, Field(alias="userId")]
+    cancelled_by: Annotated[AppointmentCancelledBy, Field(alias="cancelledBy")]
+    """
+    `partner`: your cancel request. `clinic`: clinic staff. `system`: Doctronic closed an appointment that was never started.
+    """
+
+
+class AppointmentCancelledPayload(BaseModel):
+    """
+    The appointment was cancelled. It is final: no result will become available.
+    """
+
+    model_config = ConfigDict(
+        extra="allow",
+        populate_by_name=True,
+    )
+    event_id: Annotated[str, Field(alias="eventId")]
+    """
+    Unique ID of the event, the same on every delivery attempt. Deduplicate on it.
+    """
+    occurred_at: Annotated[datetime, Field(alias="occurredAt")]
+    """
+    When the event happened (UTC), not when this attempt was sent.
+    """
+    event: Literal["appointment.cancelled"] = "appointment.cancelled"
+    data: AppointmentCancelledData
 
 
 class AppointmentResponse(BaseModel):

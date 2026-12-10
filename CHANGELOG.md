@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Webhook events `appointment.patient_checked_in`, `appointment.patient_left`,
+  `appointment.no_show`, and `appointment.cancelled`, generated from the contract:
+  `AppointmentPatientCheckedInEvent`, `AppointmentPatientLeftEvent`, `AppointmentNoShowEvent`, and
+  `AppointmentCancelledEvent`, with their data types, plus `AppointmentNoShowReason` and
+  `AppointmentCancelledBy`.
+
 ## 0.2.0 (2026-11-03)
 
 A minor release. Built from the contract with `info.version` 1.0.0 (22 operations), the first to
