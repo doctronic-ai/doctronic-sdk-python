@@ -255,6 +255,10 @@ def test_the_events_table_is_the_pinned_contract_events() -> None:
     }
     assert set(WEBHOOK_EVENTS) == {
         "appointment.call_ended",
+        "appointment.cancelled",
+        "appointment.no_show",
+        "appointment.patient_checked_in",
+        "appointment.patient_left",
         "appointment.practitioner_joined",
         "appointment.waiting_room_ready",
         "artifact.ready",

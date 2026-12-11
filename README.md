@@ -423,8 +423,10 @@ async def doctronic_webhook(request: Request) -> Response:
 0.1.0 name, still works.
 
 Events: `AppointmentWaitingRoomReadyEvent`, `AppointmentPractitionerJoinedEvent`,
-`AppointmentCallEndedEvent`, `ArtifactReadyEvent`, and `UnknownWebhookEvent` for event names this
-version doesn't know. The four known ones are generated from the contract's `webhooks`, and
+`AppointmentCallEndedEvent`, `AppointmentPatientCheckedInEvent`, `AppointmentPatientLeftEvent`,
+`AppointmentNoShowEvent` (with `reason`, an `AppointmentNoShowReason`), `AppointmentCancelledEvent`
+(with `cancelled_by`, an `AppointmentCancelledBy`), `ArtifactReadyEvent`, and `UnknownWebhookEvent`
+for event names this version doesn't know. The known ones are generated from the contract's `webhooks`, and
 `doctronic.types` also exports them under their contract names, such as `ArtifactReadyPayload`.
 
 ## Versioning
