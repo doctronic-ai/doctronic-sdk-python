@@ -6,10 +6,6 @@ from typing import Final, TypeAlias
 
 from .models import (
     AppointmentCallEndedPayload,
-    AppointmentCancelledPayload,
-    AppointmentNoShowPayload,
-    AppointmentPatientCheckedInPayload,
-    AppointmentPatientLeftPayload,
     AppointmentPractitionerJoinedPayload,
     AppointmentWaitingRoomReadyPayload,
     ArtifactReadyPayload,
@@ -52,10 +48,6 @@ STREAM_EVENTS: Final[dict[str, type[KnownChatStreamEvent]]] = {
 
 KnownWebhookEvent: TypeAlias = (
     AppointmentCallEndedPayload
-    | AppointmentCancelledPayload
-    | AppointmentNoShowPayload
-    | AppointmentPatientCheckedInPayload
-    | AppointmentPatientLeftPayload
     | AppointmentPractitionerJoinedPayload
     | AppointmentWaitingRoomReadyPayload
     | ArtifactReadyPayload
@@ -64,10 +56,6 @@ KnownWebhookEvent: TypeAlias = (
 
 WEBHOOK_EVENTS: Final[dict[str, type[KnownWebhookEvent]]] = {
     "appointment.call_ended": AppointmentCallEndedPayload,
-    "appointment.cancelled": AppointmentCancelledPayload,
-    "appointment.no_show": AppointmentNoShowPayload,
-    "appointment.patient_checked_in": AppointmentPatientCheckedInPayload,
-    "appointment.patient_left": AppointmentPatientLeftPayload,
     "appointment.practitioner_joined": AppointmentPractitionerJoinedPayload,
     "appointment.waiting_room_ready": AppointmentWaitingRoomReadyPayload,
     "artifact.ready": ArtifactReadyPayload,
